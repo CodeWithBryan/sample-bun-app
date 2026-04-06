@@ -1,0 +1,12 @@
+image: oven/bun:1-alpine
+
+setup:
+  - bun install
+
+ports:
+  - 3000
+
+resources:
+  cpu: "1"
+  memory: "2Gi"
+  disk: "5Gi"
