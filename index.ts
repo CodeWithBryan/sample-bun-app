@@ -1,3 +1,4 @@
+// Simple HTTP server handling root and health check routes
 const server = Bun.serve({
 	port: 3000,
 	fetch(req) {
@@ -13,6 +14,7 @@ const server = Bun.serve({
 			return Response.json({ status: "ok", uptime: process.uptime() });
 		}
 
+		// Return 404 for any unrecognized paths
 		return new Response("Not Found", { status: 404 });
 	},
 });
