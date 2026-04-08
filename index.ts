@@ -11,7 +11,7 @@ const server = Bun.serve({
 		}
 
 		if (url.pathname === "/health") {
-			return Response.json({ status: "ok", uptime: process.uptime() });
+			return Response.json({ status: "ok", uptime: process.uptime(), timestamp: new Date().toISOString() });
 		}
 
 		// Return 404 for any unrecognized paths
